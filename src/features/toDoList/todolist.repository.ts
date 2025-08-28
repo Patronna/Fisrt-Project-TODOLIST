@@ -22,5 +22,22 @@ export class TodolistRepository {
     );
     return result.rows;
   }
-  // ...existing code...
+  static async updateTodolist(): Promise<Todolist[]> {
+    const result = await pool.query(
+      `SELECT * FROM todolist ORDER BY createAt DESC;`
+    );
+    return result.rows;
+  
+  
+  }
+  static async deleteTodolist(id: string): Promise<void> {
+    await pool.query(`DELETE FROM todolist WHERE id = $1;`, [id]);
+  } 
+  /*static async getTodolistById(id: string): Promise<Todolist | null> {
+    const result = await pool.query(`SELECT * FROM todolist WHERE id = $1;`, [
+      id,
+    ]);
+    return result.rows[0] || null;
+  }*/
+
 }
